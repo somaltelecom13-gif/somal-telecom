@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d6efd" />
+  <title>Somal Telecom — CCTV, Computer Repair & Village Services | Jagraon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Gurmukhi', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+      color: #ffffff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 16px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto 22px;
+    }
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-wa { background: #25d366; color: #ffffff; }
+    .btn-light { background: #ffffff; color: #0d6efd; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: #0f172a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 {
+      font-size: 19px;
+      color: #0d6efd;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+    .card ul {
+      margin-left: 18px;
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+    .card li { margin-bottom: 6px; }
+    .card-btn {
+      display: block;
+      text-align: center;
+      background: #e7f1ff;
+      color: #0d6efd;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .card-btn:hover { background: #d0e4ff; }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    footer strong { color: #ffffff; }
+
+    /* Floating AI Helper Bot */
+    #st-bot-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: #0d6efd;
+      color: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(13,110,253,0.4);
+    }
+    #st-bot-box {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      z-index: 9999;
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.28);
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    #st-bot-header {
+      background: #0d6efd;
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.2);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #0d6efd;
+    }
+    #st-bot-msgs {
+      height: 250px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .st-msg {
+      padding: 9px 12px;
+      border-radius: 10px;
+      max-width: 86%;
+      line-height: 1.45;
+    }
+    .st-bot { background: #e2e8f0; color: #0f172a; align-self: flex-start; }
+    .st-user { background: #0d6efd; color: #ffffff; align-self: flex-end; }
+    .st-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+    }
+    .st-quick button {
+      background: #e7f1ff;
+      color: #0d6efd;
+      border: 1px solid #b6d4fe;
+      border-radius: 14px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #st-bot-input-row {
+      display: flex;
+      border-top: 1px solid #cbd5e1;
+    }
+    #st-bot-input {
+      flex: 1;
+      border: none;
+      padding: 11px 12px;
+      outline: none;
+      font-size: 13.5px;
+    }
+    #st-bot-send {
+      background: #0d6efd;
+      color: #ffffff;
+      border: none;
+      padding: 0 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SOMAL TELECOM</h1>
+    <p>ਕੋਠੇ ਪੋਨਾ, ਜਗਰਾਓਂ (Kothe Pona, Jagraon, Punjab)<br>Trusted CCTV Surveillance, Computer Repair &amp; Online Village Services</p>
+    <div class="cta-group">
+      <a class="btn btn-wa" href="https://wa.me/919781004116?text=Hi%20Somal%20Telecom%2C%20I%20need%20help%20with%20a%20service." target="_blank">WhatsApp: 9781004116</a>
+      <button class="btn btn-light" onclick="toggleStBot(true)">Chat with AI Helper</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Our Services / ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ</h2>
+    <div class="grid">
+      <!-- Service 1: CCTV -->
+      <div class="card">
+        <div>
+          <h3>1. CCTV Surveillance Systems</h3>
+          <p>Residential, shop, office &amp; farm camera installation with mobile live viewing.</p>
+          <ul>
+            <li>CP Plus IP &amp; Hikvision Analog Cameras</li>
+            <li>8-Channel NVR &amp; PoE Switch Setup</li>
+            <li>CAT6 Outdoor Bare-Copper Cabling &amp; Surveillance HDDs</li>
+            <li>gCMOB Mobile App Live Viewing Setup</li>
+          </ul>
+        </div>
+        <a class="card-btn" href="https://wa.me/919781004116?text=Hi%2C%20I%20want%20a%20CCTV%20camera%20quotation." target="_blank">Get CCTV Estimate →</a>
+      </div>
+
+      <!-- Service 2: Computer Repair -->
+      <div class="card">
+        <div>
+          <h3>2. Computer &amp; Laptop Repair</h3>
+          <p>Fast software, Windows, and hardware troubleshooting for home and business PCs.</p>
+          <ul>
+            <li>Windows 10 &amp; Windows 11 Fresh Installation</li>
+            <li>Firmware Updates &amp; Driver Setup</li>
+            <li>Speed Optimization &amp; Virus Removal</li>
+            <li>Desktop &amp; Laptop Troubleshooting</li>
+          </ul>
+        </div>
+        <a class="card-btn" href="https://wa.me/919781004116?text=Hi%2C%20I%20need%20computer%20or%20Windows%20repair%20support." target="_blank">Book PC Repair →</a>
+      </div>
+
+      <!-- Service 3: Online Work, Websites & Village Services -->
+      <div class="card">
+        <div>
+          <h3>3. Online Work, Websites &amp; Village Services</h3>
+          <p>ਵੈੱਬਸਾਈਟ ਅਤੇ ਪਿੰਡ ਦੀਆਂ ਆਨਲਾਈਨ ਸੇਵਾਵਾਂ — digital solutions for shops and local residents.</p>
+          <ul>
+            <li>Business Websites &amp; Single-File Web Apps</li>
+            <li>QR Code Shop Posters &amp; Digital Menus</li>
+            <li>Online Forms, Applications &amp; Documentation</li>
+            <li>Local Village Digital &amp; Promo Design Support</li>
+          </ul>
+        </div>
+        <a class="card-btn" href="https://wa.me/919781004116?text=Hi%2C%20I%20need%20help%20with%20a%20website%20or%20online%20village%20service." target="_blank">Request Service →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>SOMAL TELECOM</strong> — Kothe Pona, Jagraon, Punjab &nbsp;|&nbsp; Phone / WhatsApp: <strong>9781004116</strong>
+  </footer>
+
+  <!-- Floating Somal AI Helper Bot -->
+  <button id="st-bot-btn" onclick="toggleStBot()">💬 Somal AI Helper</button>
+
+  <div id="st-bot-box">
+    <div id="st-bot-header">
+      <span>Somal AI Helper</span>
+      <div class="lang-toggle">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button id="btn-pa" class="lang-btn" onclick="setLang('pa')">ਪੰਜਾਬੀ</button>
+        <span style="cursor:pointer; margin-left:8px;" onclick="toggleStBot(false)">✖</span>
+      </div>
+    </div>
+    <div id="st-bot-msgs"></div>
+    <div class="st-quick" id="st-quick-btns"></div>
+    <div id="st-bot-input-row">
+      <input id="st-bot-input" type="text" placeholder="Type message / ਸਵਾਲ ਲਿਖੋ..." onkeypress="if(event.key==='Enter') sendStInput()" />
+      <button id="st-bot-send" onclick="sendStInput()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const ST_PHONE = "919781004116";
+    let currentLang = "en";
+
+    const TEXT = {
+      en: {
+        welcome: "Welcome to <b>Somal Telecom</b> (Kothe Pona, Jagraon). How can I help you today?",
+        quick: [
+          { label: "CCTV Cameras", msg: "CCTV Camera Price" },
+          { label: "PC / Windows", msg: "Computer Repair" },
+          { label: "Website / Village Services", msg: "Website & Village Services" }
+        ],
+        cctv: "We install <b>CP Plus IP</b> &amp; <b>Hikvision</b> CCTV systems with 8-Ch NVR, PoE switches, CAT6 outdoor cabling, surveillance HDDs, and gCMOB mobile viewing.",
+        pc: "We offer <b>Windows 10/11 installation</b>, firmware updates, and full desktop/laptop troubleshooting.",
+        web: "We build <b>business websites</b>, QR shop posters, and handle <b>online work &amp; village services</b>.",
+        fallback: "Thanks for reaching out to Somal Telecom! For exact pricing or booking, chat with us on WhatsApp:",
+        waBtn: "👉 Chat on WhatsApp (9781004116)"
+      },
+      pa: {
+        welcome: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! <b>ਸੋਮਲ ਟੈਲੀਕਾਮ</b> (ਕੋਠੇ ਪੋਨਾ, ਜਗਰਾਓਂ) ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ। ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?",
+        quick: [
+          { label: "CCTV ਕੈਮਰੇ", msg: "CCTV ਕੈਮਰਾ ਰੇਟ" },
+          { label: "ਕੰਪਿਊਟਰ / Windows", msg: "ਕੰਪਿਊਟਰ ਰਿਪੇਅਰ" },
+          { label: "ਵੈੱਬਸਾਈਟ / ਪਿੰਡ ਸੇਵਾਵਾਂ", msg: "ਵੈੱਬਸਾਈਟ ਅਤੇ ਪਿੰਡ ਦੀਆਂ ਸੇਵਾਵਾਂ" }
+        ],
+        cctv: "ਅਸੀਂ <b>CP Plus IP</b> ਅਤੇ <b>Hikvision</b> CCTV ਕੈਮਰੇ, 8-Ch NVR, PoE ਸਵਿੱਚ, CAT6 ਆਊਟਡੋਰ ਕੇਬਲ, ਅਤੇ ਮੋਬਾਈਲ (gCMOB) ਲਾਈਵ ਵਿਊਇੰਗ ਸੈੱਟਅੱਪ ਕਰਦੇ ਹਾਂ।",
+        pc: "ਅਸੀਂ <b>Windows 10/11 ਇੰਸਟਾਲੇਸ਼ਨ</b>, ਫਰਮਵੇਅਰ ਅੱਪਡੇਟ, ਅਤੇ ਕੰਪਿਊਟਰ/ਲੈਪਟਾਪ ਰਿਪੇਅਰ ਸੇਵਾਵਾਂ ਦਿੰਦੇ ਹਾਂ।",
+        web: "ਅਸੀਂ <b>ਬਿਜ਼ਨਸ ਵੈੱਬਸਾਈਟਾਂ</b>, QR ਪੋਸਟਰ, ਅਤੇ <b>ਪਿੰਡ ਦੀਆਂ ਆਨਲਾਈਨ ਸੇਵਾਵਾਂ</b> ਕਰਦੇ ਹਾਂ।",
+        fallback: "ਸੋਮਲ ਟੈਲੀਕਾਮ ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਲਈ ਧੰਨਵਾਦ! ਸਹੀ ਰੇਟ ਅਤੇ ਬੁਕਿੰਗ ਲਈ ਸਿੱਧਾ WhatsApp 'ਤੇ ਮੈਸੇਜ ਕਰੋ:",
+        waBtn: "👉 WhatsApp 'ਤੇ ਗੱਲ ਕਰੋ (9781004116)"
+      }
+    };
+
+    function openStWhatsApp(msg) {
+      window.open(`https://wa.me/${ST_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function toggleStBot(forceOpen) {
+      const box = document.getElementById("st-bot-box");
+      if (typeof forceOpen === "boolean") {
+        box.style.display = forceOpen ? "block" : "none";
+      } else {
+        box.style.display = box.style.display === "block" ? "none" : "block";
+      }
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      document.getElementById("btn-pa").classList.toggle("active", lang === "pa");
+      renderWelcome();
+    }
+
+    function renderWelcome() {
+      const msgs = document.getElementById("st-bot-msgs");
+      msgs.innerHTML = `<div class="st-msg st-bot">${TEXT[currentLang].welcome}</div>`;
+      const q = document.getElementById("st-quick-btns");
+      q.innerHTML = "";
+      TEXT[currentLang].quick.forEach(item => {
+        const b = document.createElement("button");
+        b.textContent = item.label;
+        b.onclick = () => sendStMsg(item.msg);
+        q.appendChild(b);
+      });
+    }
+
+    function addStMsg(html, isUser) {
+      const msgs = document.getElementById("st-bot-msgs");
+      const div = document.createElement("div");
+      div.className = "st-msg " + (isUser ? "st-user" : "st-bot");
+      div.innerHTML = html;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function sendStInput() {
+      const inp = document.getElementById("st-bot-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      inp.value = "";
+      sendStMsg(val);
+    }
+
+    function sendStMsg(text) {
+      addStMsg(text, true);
+      const t = text.toLowerCase();
+      const pack = TEXT[currentLang];
+      let body = pack.fallback;
+
+      if (t.includes("cctv") || t.includes("camera") || t.includes("cp plus") || t.includes("nvr") || t.includes("hikvision") || t.includes("ਕੈਮਰਾ")) {
+        body = pack.cctv;
+      } else if (t.includes("pc") || t.includes("computer") || t.includes("laptop") || t.includes("windows") || t.includes("repair") || t.includes("ਕੰਪਿਊਟਰ") || t.includes("ਰਿਪੇਅਰ")) {
+        body = pack.pc;
+      } else if (t.includes("web") || t.includes("site") || t.includes("online") || t.includes("village") || t.includes("qr") || t.includes("ਵੈੱਬਸਾਈਟ") || t.includes("ਪਿੰਡ") || t.includes("ਸੇਵਾ")) {
+        body = pack.web;
+      }
+
+      const safeText = text.replace(/'/g, "");
+      const waLink = `<br><br><a href="#" onclick="openStWhatsApp('Hi Somal Telecom: ${safeText}'); return false;" style="color:#198754;font-weight:bold;text-decoration:none;">${pack.waBtn}</a>`;
+      setTimeout(() => addStMsg(body + waLink, false), 250);
+    }
+
+    renderWelcome();
+  </script>
+</body>
+</html>
